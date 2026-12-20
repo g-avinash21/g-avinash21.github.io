@@ -198,6 +198,15 @@ section{scroll-margin-top:90px}
 .dc-note{flex:none;max-width:120px;text-align:right;font-size:10.5px;line-height:1.4;color:#6f6b7a}
 @media (max-width:520px){.dc-f{flex-direction:column;gap:6px}.dc-note{max-width:none;text-align:left}}
 .dc .dc-q{min-height:75px}@media (max-width:520px){.dc .dc-q{min-height:94px}}
+.dc-cal{border-top:1px solid var(--line);padding-top:4px}
+.dc-mh{font:600 10.5px "Fira Code",monospace;letter-spacing:.08em;text-transform:uppercase;color:#7d7a87;margin:10px 0 2px}
+.dc-r{display:grid;grid-template-columns:26px 34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)}
+.dc-dd{font:600 15px Inter,sans-serif;color:#f3f1f6;font-variant-numeric:tabular-nums}
+.dc-r .dc-k{font-size:10px;letter-spacing:.04em}.dc-r .k-TDS{color:var(--blue)}.dc-r .k-IT{color:#f0c674}
+.dc-r .dc-w{font-size:13px;line-height:1.35}.dc-r .dc-w i{font-size:10.5px;margin-top:1px}
+.dc-r .dc-n{font-size:11px;padding:3px 8px}
+@media (max-width:520px){.dc-r{grid-template-columns:24px 30px minmax(0,1fr)}.dc-r .dc-n{grid-column:3;justify-self:start}}
+.dc-none{font-size:13px;color:#a9a5b3;padding:6px 0 4px}
 </style>
 </head>
 <body>
@@ -223,15 +232,11 @@ section{scroll-margin-top:90px}
   <div class="art" aria-hidden="true">
     <div class="sw"><div class="dc" aria-label="India time and the next GST, TDS and income-tax due dates">
   <div class="dc-h"><div class="dc-ic">&#8377;</div>
-    <div class="dc-t"><b>Due-date clock</b><span>India time &middot; next GST, TDS and income-tax dates</span></div>
+    <div class="dc-t"><b>Due-date clock</b><span>India time &middot; GST, TDS and income-tax dates this month</span></div>
     </div>
   <div class="dc-m"><div class="dc-time"><span class="dc-hms">--:--:--</span><small class="dc-ap"></small></div>
     <div class="dc-d"><b class="dc-date">&nbsp;</b><span class="dc-day">&nbsp;</span><span class="dc-24">&nbsp;</span></div></div>
-  <ul class="dc-list">
-    <li><span class="dc-k">GST</span><span class="dc-w" data-g="gst">&nbsp;</span><span class="dc-n" data-n="gst"></span></li>
-    <li><span class="dc-k">TDS</span><span class="dc-w" data-g="tds">&nbsp;</span><span class="dc-n" data-n="tds"></span></li>
-    <li><span class="dc-k">Income tax</span><span class="dc-w" data-g="it">&nbsp;</span><span class="dc-n" data-n="it"></span></li>
-  </ul>
+  <div class="dc-cal" aria-live="polite"></div>
   <div class="dc-f"><p class="dc-q" title="Quote of the day, changes at 12:00 am IST"><span class="qt">&nbsp;</span> <span class="who"></span> <span class="src"></span></p><span class="dc-note">Statutory dates; extensions not shown</span></div></div></div>
     
   </div>
@@ -325,59 +330,67 @@ section{scroll-margin-top:90px}
 </footer>
 
 <script>
-/* Due-date clock. Statutory due dates only; a date extended by notification is not reflected.
-   GST: GSTR-1 11th (s.37 CGST Act, Rule 59); GSTR-3B 20th for monthly filers (s.39(1), Rule 61; QRMP 22nd/24th);
-        GSTR-9 31 Dec (s.44, Rule 80).
-   TDS: deposit by the 7th of next month, 30 Apr for March (Rule 218, Income-tax Rules, 2026);
-        quarterly statements 31 Jul, 31 Oct, 31 Jan, 31 May.
-   Income tax: advance tax 15 Jun, 15 Sep, 15 Dec, 15 Mar (s.408, Income-tax Act, 2025);
-        return 31 Jul (ITR-1/2), 31 Aug (business, no audit), 31 Oct (audit) (s.263(1)). */
+/* Due-date clock. Statutory due dates, 1 Dec 2026 to 31 Dec 2027. A date extended by notification is not shown
+   unless it is added to EXT below. Laws: GST: GSTR-7/8 10th (s.51/52, Rules 66/67); GSTR-1 11th (s.37, Rule 59);
+   CMP-08 18th after the quarter (Rule 62);
+   GSTR-3B 20th (s.39(1), Rule 61); QRMP dates not shown; GSTR-4 30 Apr (Rule 62); GSTR-9/9C 31 Dec (s.44, Rule 80).
+   TDS/TCS: deposit by the 7th, 30 Apr for March (Rule 218, IT Rules 2026); quarterly statements 31 Jul, 31 Oct, 31 Jan, 31 May.
+   Income tax: advance tax 15 Jun, 15 Sep, 15 Dec, 15 Mar (s.408, IT Act 2025); returns 31 Jul, 31 Aug, 31 Oct, 30 Nov TP (s.263(1));
+   AY 2026-27 belated 31 Dec 2026 (s.139(4)), revised 31 Mar 2027 with s.234-I fee after 31 Dec 2026; tax year 2026-27 belated 31 Dec 2027 (s.263(4)). */
 (function(){
   var root=document.querySelector('.dc'); if(!root) return;
-  var h12=true;
   var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var MF=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var EXT={}; /* 'YYYY-MM-DD|label': 'YYYY-MM-DD new date' for notified extensions */
   function ist(){var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:false,weekday:'long'}),p={};
     f.formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return {y:+p.year,m:+p.month,d:+p.day,h:+p.hour%24,mi:p.minute,s:p.second,wd:p.weekday}}
   function U(y,m,d){return Date.UTC(y,m-1,d)}
-  function gen(y,m){ // list of [utc, label, law] from month m of year y for about 14 months
-    var g=[],t=[],it=[];
-    for(var k=-1;k<14;k++){var mm=((m-1+k)%12+12)%12+1, yy=y+Math.floor((m-1+k)/12), pm=mm===1?12:mm-1, py=mm===1?yy-1:yy;
-      g.push([U(yy,mm,11),'GSTR-1 for '+M[pm-1]+' '+py,'s.37, Rule 59']);
-      g.push([U(yy,mm,20),'GSTR-3B for '+M[pm-1]+' '+py,'s.39(1), Rule 61 (monthly)']);
-      if(mm===12) g.push([U(yy,12,31),'GSTR-9 / 9C for FY '+(yy-2)+'-'+String(yy-1).slice(2),'s.44, Rule 80']);
-      t.push(mm===4?[U(yy,4,30),'TDS deposit for Mar '+yy,'Rule 218, IT Rules 2026']:[U(yy,mm,7),'TDS deposit for '+M[pm-1]+' '+py,'Rule 218, IT Rules 2026']);
-      if(mm===7) t.push([U(yy,7,31),'TDS return, Q1 (Apr-Jun)','quarterly statement']);
-      if(mm===10) t.push([U(yy,10,31),'TDS return, Q2 (Jul-Sep)','quarterly statement']);
-      if(mm===1) t.push([U(yy,1,31),'TDS return, Q3 (Oct-Dec)','quarterly statement']);
-      if(mm===5) t.push([U(yy,5,31),'TDS return, Q4 (Jan-Mar)','quarterly statement']);
-      if(mm===6) it.push([U(yy,6,15),'Advance tax, 1st instalment (15%)','s.408, IT Act 2025']);
-      if(mm===9) it.push([U(yy,9,15),'Advance tax, 2nd instalment (45%)','s.408, IT Act 2025']);
-      if(mm===12) it.push([U(yy,12,15),'Advance tax, 3rd instalment (75%)','s.408, IT Act 2025']);
-      if(mm===3) it.push([U(yy,3,15),'Advance tax, last instalment (100%)','s.408, IT Act 2025']);
-      if(mm===7) it.push([U(yy,7,31),'ITR, no audit (ITR-1 / ITR-2)','s.263(1), IT Act 2025']);
-      if(mm===8) it.push([U(yy,8,31),'ITR, business without audit','s.263(1), IT Act 2025']);
-      if(mm===10) it.push([U(yy,10,31),'ITR, audit cases','s.263(1), IT Act 2025']);
-    }
-    return {gst:g,tds:t,it:it};
+  var END=U(2027,12,31), DUE=[];
+  function add(y,m,d,k,l,law){DUE.push([U(y,m,d),k,l,law])}
+  for(var y=2026;y<=2027;y++) for(var m=1;m<=12;m++){
+    if(U(y,m,1)<U(2026,12,1)) continue;
+    var pm=m===1?12:m-1, py=m===1?y-1:y, q={1:'Oct-Dec',4:'Jan-Mar',7:'Apr-Jun',10:'Jul-Sep'}[m];
+    if(m===4) add(y,4,30,'TDS','TDS / TCS deposit for Mar','Rule 218, IT Rules 2026'); else add(y,m,7,'TDS','TDS / TCS deposit for '+M[pm-1],'Rule 218, IT Rules 2026');
+    add(y,m,10,'GST','GSTR-7 / GSTR-8 for '+M[pm-1],'s.51, s.52; Rules 66, 67');
+    add(y,m,11,'GST','GSTR-1 for '+M[pm-1],'s.37, Rule 59');
+    if(q){add(y,m,18,'GST','CMP-08 for '+q+' (composition)','Rule 62');}
+    add(y,m,20,'GST','GSTR-3B for '+M[pm-1],'s.39(1), Rule 61');
+    if(m===4) add(y,4,30,'GST','GSTR-4 for FY '+(y-1)+'-'+String(y).slice(2)+' (composition)','s.39(2), Rule 62');
+    if(m===12) add(y,12,31,'GST','GSTR-9 / 9C for FY '+(y-1)+'-'+String(y).slice(2),'s.44, Rule 80');
+    if(m===1||m===7||m===10) add(y,m,31,'TDS','TDS / TCS returns for '+q,'quarterly statements, IT Rules 2026');
+    if(m===5) add(y,5,31,'TDS','TDS / TCS returns for Jan-Mar','quarterly statements, IT Rules 2026');
+    var at={6:'1st (15%)',9:'2nd (45%)',12:'3rd (75%)',3:'last (100%)'}[m]; if(at) add(y,m,15,'IT','Advance tax, '+at+' instalment','s.408, IT Act 2025');
+    if(m===7) add(y,7,31,'IT','Return of income, non-audit (ITR-1 / ITR-2)','s.263(1), IT Act 2025');
+    if(m===8) add(y,8,31,'IT','Return of income, business without audit','s.263(1), IT Act 2025');
+    if(m===10) add(y,10,31,'IT','Return of income, audit cases','s.263(1), IT Act 2025');
+    if(m===11&&y===2027) add(y,11,30,'IT','Return of income, transfer pricing cases','s.263(1), IT Act 2025');
+    if(m===12&&y===2026) add(y,12,31,'IT','Belated return, AY 2026-27; last day to revise free','s.139(4), s.139(5), s.234-I, IT Act 1961');
+    if(m===3&&y===2027) add(y,3,31,'IT','Revised return, AY 2026-27 (fee applies)','s.139(5), s.234-I, IT Act 1961');
+    if(m===12&&y===2027) add(y,12,31,'IT','Belated return, tax year 2026-27','s.263(4), IT Act 2025');
   }
-  function next(list,today){list.sort(function(a,b){return a[0]-b[0]});for(var i=0;i<list.length;i++) if(list[i][0]>=today) return list[i];return null}
-  function fmt(u){var d=new Date(u);return d.getUTCDate()+' '+M[d.getUTCMonth()]+' '+d.getUTCFullYear()}
+  DUE=DUE.filter(function(x){return x[0]<=END}).map(function(x){var k=new Date(x[0]).toISOString().slice(0,10)+'|'+x[2];if(EXT[k]){var p=EXT[k].split('-');x=[U(+p[0],+p[1],+p[2]),x[1],x[2],x[3]+' (extended)']}return x});
+  DUE.sort(function(a,b){return a[0]-b[0]||a[1].localeCompare(b[1])});
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
   var last='';
   function tick(){try{
-    var n=ist(), hh=n.h, ap='';
-    if(h12){ap=hh>=12?'PM':'AM';hh=hh%12||12}
+    var n=ist(), hh=n.h%12||12, ap=n.h>=12?'PM':'AM';
     root.querySelector('.dc-hms').textContent=String(hh).padStart(2,'0')+':'+n.mi+':'+n.s;
     root.querySelector('.dc-ap').textContent=ap;root.querySelector('.dc-24').textContent=String(n.h).padStart(2,'0')+':'+n.mi+' hrs IST';
     var key=n.y+'-'+n.m+'-'+n.d; if(key===last) return; last=key;
     root.querySelector('.dc-date').textContent=M[n.m-1]+' '+n.d+', '+n.y; root.querySelector('.dc-day').textContent=n.wd;
-    var today=U(n.y,n.m,n.d), L=gen(n.y,n.m);
-    ['gst','tds','it'].forEach(function(k){var x=next(L[k],today), w=root.querySelector('[data-g='+k+']'), b=root.querySelector('[data-n='+k+']');
-      if(!x){w.textContent='';b.textContent='';return}
-      var days=Math.round((x[0]-today)/864e5);
-      w.innerHTML=x[1]+' &middot; '+fmt(x[0])+'<i>'+x[2]+'</i>';
-      b.textContent=days===0?'Due today':days===1?'Tomorrow':'in '+days+' days';
-      b.className='dc-n'+(days===0?' today':days<=7?' soon':'');
+    var today=U(n.y,n.m,n.d), stop=n.m===12?U(n.y+1,1,1):U(n.y,n.m+1,1);
+    var html='', cur='';
+    DUE.forEach(function(x){ if(x[0]<today||x[0]>=stop) return;
+      var d=new Date(x[0]), mk=MF[d.getUTCMonth()]+' '+d.getUTCFullYear();
+      if(mk!==cur){cur=mk;html+='<div class="dc-mh">'+mk+'</div>'}
+      var days=Math.round((x[0]-today)/864e5), chip=days===0?'Due today':days===1?'Tomorrow':'in '+days+' days';
+      html+='<div class="dc-r"><span class="dc-dd">'+String(d.getUTCDate()).padStart(2,'0')+'</span><span class="dc-k k-'+x[1]+'">'+x[1]+'</span>'+
+            '<span class="dc-w">'+esc(x[2])+'<i>'+esc(x[3])+'</i></span><span class="dc-n'+(days===0?' today':days<=7?' soon':'')+'">'+chip+'</span></div>';
     });
+    if(!html){var nx=null;DUE.some(function(x){if(x[0]>=today){nx=x;return true}});
+      html='<div class="dc-mh">'+MF[n.m-1]+' '+n.y+'</div><div class="dc-none">Nothing more due this month.'+(nx?' Next: '+new Date(nx[0]).getUTCDate()+' '+M[new Date(nx[0]).getUTCMonth()]+', '+esc(nx[2])+'.':'')+'</div>'}
+    if(today>END) html='<div class="dc-mh">Calendar runs to 31 Dec 2027</div>';
+    root.querySelector('.dc-cal').innerHTML=html;
   }catch(e){}}
   tick(); setInterval(tick,1000);
 })();

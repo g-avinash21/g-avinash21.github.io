@@ -83,6 +83,22 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;text-align:center}
 .je{display:inline-block;text-align:left;margin:0 auto;font:400 18px/1.7 "Fira Code",monospace;color:#cfcbd6;border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:18px 26px}
 .je b{color:var(--blue);font-weight:500}.je i{display:block;color:#7d7a87;font-size:13px;margin-top:4px}
 .get .cm{font-size:.85em}
+h1{font-size:54px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.art{position:relative;height:440px}
+.ed{position:absolute;right:0;top:10px;width:100%;max-width:500px;background:#11111b;border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 80px -30px rgba(128,0,255,.55);overflow:hidden}
+.edbar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:#161622}
+.edbar i{width:10px;height:10px;border-radius:50%;background:#3a3a4a}.edbar i:first-child{background:#cf59e6}.edbar i:nth-child(2){background:#6bc5f8}
+.edbar span{margin-left:8px;font:400 12px "Fira Code",monospace;color:var(--muted)}
+.ed pre{margin:0;padding:18px 20px;font:400 13px/1.75 "Fira Code",monospace;color:#d8d4e0;white-space:pre;overflow:hidden}
+.ed .c{color:#6f6b7a}.ed .k{color:#cf59e6}.ed .f{color:#6bc5f8}.ed .s{color:#b0f3f1}.ed .n{color:#f0c674}.ed .b{color:#cf59e6}.ed .ok{color:#7ee2a8}
+.tac{position:absolute;left:-10px;bottom:0;width:250px;background:rgba(22,22,34,.92);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:400 11.5px "Fira Code",monospace;box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
+.tah{text-align:center;color:var(--ink);border-bottom:1px solid #4a4a5c;padding-bottom:6px;margin-bottom:6px}
+.tag2{display:grid;grid-template-columns:1fr 1fr}.tag2>div{display:flex;flex-direction:column;gap:3px;padding:0 6px}.tag2>div+div{border-left:1px solid #4a4a5c}
+.tag2 b{color:var(--blue);font-weight:500}.tag2 span{color:var(--muted)}
+.stamp{position:absolute;right:18px;bottom:24px;width:84px;height:84px;border:2px dashed rgba(207,89,230,.6);border-radius:50%;display:grid;place-items:center;text-align:center;font:500 11px/1.3 "Fira Code",monospace;color:#cf59e6;transform:rotate(-14deg)}
+.stamp b{font-size:13px}
+@media (max-width:1000px){.hero{grid-template-columns:1fr}.art{height:auto}.ed,.tac,.stamp{position:relative;inset:auto}.tac,.stamp{display:none}}
 </style>
 </head>
 <body>
@@ -97,12 +113,34 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;text-align:center}
 
 <div class="wrap">
 <section class="hero" id="home">
+  <div class="hl">
   <div class="badge">CA Final student &middot; Bengaluru</div>
   <p class="hi">Namaste(); <span class="cm">// Assessee:</span> I'm</p>
   <h1><span class="g">Avinash G.</span><br>Learning tax law.<br>Building tools for it.</h1>
   <p>Studying for CA Final while working in our family's tax practice. These free tools handle a CA office's everyday work on TallyPrime, GST, bank statements and loans. Each is one HTML file; client files never leave your computer.</p>
   <div class="chips"><span class="chip">offline: true</span><span class="chip">upload: NIL</span><span class="chip">install: exempt</span><span class="chip">cite: Sec / Rule / Notfn</span><span class="chip">Dr = Cr &#10003;</span></div>
   <a class="cta" href="#tools">Tools.list(FY 2026-27) &darr;</a>
+  </div>
+  <div class="art" aria-hidden="true">
+    <div class="ed">
+      <div class="edbar"><i></i><i></i><i></i><span>gstr3b.js</span></div>
+<pre><span class="c">// GSTR-3B · return for the month</span>
+<span class="k">const</span> itc = gstr2b.<span class="f">eligible</span>();     <span class="c">// s.16(2)</span>
+itc.<span class="f">block</span>(<span class="s">"17(5)"</span>);                <span class="c">// CGST Act</span>
+itc.<span class="f">reverse</span>(<span class="n">Rule42</span>, <span class="n">Rule43</span>);    <span class="c">// CGST Rules</span>
+
+<span class="k">const</span> je = tally.<span class="f">journal</span>({
+  dr: <span class="s">"Input CGST"</span>, cr: <span class="s">"ITC Reversal"</span>
+});
+<span class="k">await</span> tally.<span class="f">post</span>(je, { verify: <span class="b">true</span> });
+<span class="f">assert</span>(books.dr === books.cr);  <span class="ok">&#10003; tallied</span></pre>
+    </div>
+    <div class="tac">
+      <div class="tah">Bank A/c</div>
+      <div class="tag2"><div><b>Dr.</b><span>To Balance b/d</span><span>To Sales</span></div><div><b>Cr.</b><span>By GST paid</span><span>By Balance c/d</span></div></div>
+    </div>
+    <div class="stamp"><span>ITC<br><b>Rule 42</b></span></div>
+  </div>
 </section>
 
 <section id="about">

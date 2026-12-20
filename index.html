@@ -235,7 +235,7 @@ section{scroll-margin-top:90px}
     <div class="dc-t"><b>Due-date clock</b><span>India time &middot; GST, TDS and income-tax dates this month</span></div>
     </div>
   <div class="dc-m"><div class="dc-time"><span class="dc-hms">--:--:--</span><small class="dc-ap"></small></div>
-    <div class="dc-d"><b class="dc-date">&nbsp;</b><span class="dc-day">&nbsp;</span><span class="dc-24">&nbsp;</span></div></div>
+    <div class="dc-d"><b class="dc-date">&nbsp;</b><span class="dc-day">&nbsp;</span></div></div>
   <div class="dc-cal" aria-live="polite"></div>
   <div class="dc-f"><p class="dc-q" title="Quote of the day, changes at 12:00 am IST"><span class="qt">&nbsp;</span> <span class="who"></span> <span class="src"></span></p><span class="dc-note">Statutory dates; extensions not shown</span></div></div></div>
     
@@ -375,7 +375,7 @@ section{scroll-margin-top:90px}
   function tick(){try{
     var n=ist(), hh=n.h%12||12, ap=n.h>=12?'PM':'AM';
     root.querySelector('.dc-hms').textContent=String(hh).padStart(2,'0')+':'+n.mi+':'+n.s;
-    root.querySelector('.dc-ap').textContent=ap;root.querySelector('.dc-24').textContent=String(n.h).padStart(2,'0')+':'+n.mi+' hrs IST';
+    root.querySelector('.dc-ap').textContent=ap;
     var key=n.y+'-'+n.m+'-'+n.d; if(key===last) return; last=key;
     root.querySelector('.dc-date').textContent=M[n.m-1]+' '+n.d+', '+n.y; root.querySelector('.dc-day').textContent=n.wd;
     var today=U(n.y,n.m,n.d), stop=n.m===12?U(n.y+1,1,1):U(n.y,n.m+1,1);

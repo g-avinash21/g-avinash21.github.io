@@ -76,37 +76,44 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;text-align:center}
 .role{font:500 26px Inter,sans-serif!important;color:var(--ink)!important;margin:14px 0 0!important;letter-spacing:-.01em}
 .role span{color:var(--purple)}
 .badge{display:inline-block;font:500 13px "Fira Code",monospace;color:#bfe7ff;border:1px solid rgba(107,197,248,.4);background:rgba(107,197,248,.1);padding:6px 14px;border-radius:999px;margin-bottom:22px}
+.cm{color:#6f6b7a;font:400 .62em "Fira Code",monospace;letter-spacing:0}
+.hi .cm{font-size:.8em}
+.facts .lh{font:500 12px "Fira Code",monospace;color:var(--purple);border-bottom:1px solid var(--line)!important;text-transform:uppercase;letter-spacing:.06em}
+.facts .lh span{color:var(--purple)}
+.je{display:inline-block;text-align:left;margin:0 auto;font:400 18px/1.7 "Fira Code",monospace;color:#cfcbd6;border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:18px 26px}
+.je b{color:var(--blue);font-weight:500}.je i{display:block;color:#7d7a87;font-size:13px;margin-top:4px}
+.get .cm{font-size:.85em}
 </style>
 </head>
 <body>
 <nav><div class="bar">
   <a class="logo" href="#home" aria-label="Home">AG</a>
   <ul>
-    <li><a class="t" href="#home">&lt;/Home&gt;</a></li>
-    <li><a class="t" href="#about">&lt;/About&gt;</a></li>
-    <li><a class="t" href="#tools">&lt;/Tools&gt;</a></li>
+    <li><a class="t" href="#home">Sec.1 &lt;/Home&gt;</a></li>
+    <li><a class="t" href="#about">Sec.2 &lt;/About&gt;</a></li>
+    <li><a class="t" href="#tools">Sch.I &lt;/Tools&gt;</a></li>
   </ul>
 </div></nav>
 
 <div class="wrap">
 <section class="hero" id="home">
   <div class="badge">CA Final student &middot; Bengaluru</div>
-  <p class="hi">Namaste(); I'm</p>
+  <p class="hi">Namaste(); <span class="cm">// Assessee:</span> I'm</p>
   <h1><span class="g">Avinash G.</span><br>Learning tax law.<br>Building tools for it.</h1>
   <p>Studying for CA Final while working in our family's tax practice. These free tools handle a CA office's everyday work on TallyPrime, GST, bank statements and loans. Each is one HTML file; client files never leave your computer.</p>
-  <div class="chips"><span class="chip">works offline</span><span class="chip">nothing uploaded</span><span class="chip">nothing to install</span><span class="chip">every legal point cited</span></div>
-  <a class="cta" href="#tools">See the tools &darr;</a>
+  <div class="chips"><span class="chip">offline: true</span><span class="chip">upload: NIL</span><span class="chip">install: exempt</span><span class="chip">cite: Sec / Rule / Notfn</span><span class="chip">Dr = Cr &#10003;</span></div>
+  <a class="cta" href="#tools">Tools.list(FY 2026-27) &darr;</a>
 </section>
 
 <section id="about">
-  <div class="sec">&lt;/About&gt;</div>
+  <div class="sec">&lt;/About&gt; <span class="cm">// Section 2: Definitions</span></div>
   <div class="about">
     <div>
       <p>I'm a CA Final student in Bengaluru, working in our family's tax practice: GST returns, income-tax computations and books for over a hundred clients on TallyPrime.</p>
       <p>The same jobs came back every month: reconciling banks, matching GSTR-2B, working out ITC reversal, closing the GST year. So I built tools for them, with Claude as my pair programmer.</p>
       <p>The rule for every tool is <b>accuracy first</b>: check Tally before and after each entry, show the working, and cite the section, rule or notification behind every legal point.</p>
     </div>
-    <div class="facts">
+    <div class="facts"><div class="lh"><span>Particulars</span><span>As per books</span></div>
       <div><span>Based in</span>Bengaluru</div>
       <div><span>Works with</span>TallyPrime, GST portal</div>
       <div><span>Tools</span>4, all free</div>
@@ -117,13 +124,13 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;text-align:center}
 </section>
 
 <section id="tools">
-  <div class="sec">&lt;/Tools&gt;</div>
+  <div class="sec">&lt;/Tools&gt; <span class="cm">// Schedule I</span></div>
 
   <div class="tool">
     <div class="info">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h6M7 12h10"/></svg></div>
       <h3>Office Desk</h3>
-      <div class="tag">TallyPrime workbench</div>
+      <div class="tag">Tally.post(entry, verify: before &amp;&amp; after)</div>
       <p>The office's daily work on TallyPrime, with every entry checked against Tally before and after it is posted.</p>
       <ul><li>Bank, card and loan statements to Tally; bank reconciliation</li><li>GST abstract (GSTR-3B vs books), GSTR-2A / 2B to Tally, GST year-end close</li><li>Suspense clearing, TDS, supplier letters</li></ul>
       <div class="btns"><a class="btn p" href="https://g-avinash21.github.io/office-desk/">Open &rarr;</a><a class="btn" href="https://github.com/g-avinash21/office-desk">Source &amp; download</a></div>
@@ -135,7 +142,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;text-align:center}
     <div class="info">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 17 2 2 4-4"/></svg></div>
       <h3>ITC Desk</h3>
-      <div class="tag">GST input tax credit reversal</div>
+      <div class="tag">GST.ITC.reverse(Rule42, Rule43, Rule37)</div>
       <p>Works out ITC reversal under Rules 42, 43 and 37 of the CGST Rules from TallyPrime exports or the GSTR-2B, with a written reason for every ledger.</p>
       <ul><li>Each purchase ledger put in a Rule 42 bucket</li><li>Section 17(5) blocked credits by clause</li><li>Reverse-charge services by their nature</li></ul>
       <div class="btns"><a class="btn p" href="https://github.com/g-avinash21/ITC-Desk/raw/main/index.html">Download &darr;</a><a class="btn" href="https://github.com/g-avinash21/ITC-Desk">Source &amp; manual</a></div>
@@ -147,7 +154,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;text-align:center}
     <div class="info">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
       <h3>GSTR-9 Desk</h3>
-      <div class="tag">Annual return and reconciliation</div>
+      <div class="tag">GSTR9.prepare(FY).reconcile(GSTR9C)</div>
       <p>Prepares GSTR-9 and GSTR-9C from the portal's own summaries: fills every table, lists what to fix with the rupee amount, and gives the 9C upload JSON.</p>
       <ul><li>Excel working where every figure is a formula</li><li>Portal entry list: only the cells to change</li><li>A4 working paper</li></ul>
       <div class="btns"><a class="btn p" href="https://g-avinash21.github.io/GSTR-9-Desk/">Open &rarr;</a><a class="btn" href="https://github.com/g-avinash21/GSTR-9-Desk">Source &amp; guide</a></div>
@@ -159,7 +166,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;text-align:center}
     <div class="info">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
       <h3>Fin Desk</h3>
-      <div class="tag">Financial statements and CMA data</div>
+      <div class="tag">CMA.data(bank).projectReport()</div>
       <p>Financial statements, CMA data and bank project reports for proprietorships, firms, LLPs, professionals and trusts.</p>
       <ul><li>CMA data and project report covers</li><li>Reads TallyPrime</li><li>One file; data stays in the browser</li></ul>
       <div class="btns"><a class="btn p" href="https://g-avinash21.github.io/FinDesk/FinDesk.html">Open &rarr;</a><a class="btn" href="https://github.com/g-avinash21/FinDesk">Source &amp; download</a></div>
@@ -173,8 +180,10 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;text-align:center}
 
 <footer>
   <div class="wrap">
-    <p class="quote">"Accuracy and Automation."</p>
-    <p class="get">GetInTouch();</p>
+    <pre class="je"><span class="d">Accuracy A/c</span>        <b>Dr.</b>
+    <span>To Automation A/c</span>
+<i>(Being every entry checked against Tally)</i></pre>
+    <p class="get">GetInTouch(); <span class="cm">// Balance c/d: 0.00</span></p>
     <div class="soc">
       <a href="https://github.com/g-avinash21" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
       <a href="mailto:g.avinash@outlook.com" aria-label="Email g.avinash@outlook.com" title="g.avinash@outlook.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>

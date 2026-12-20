@@ -190,6 +190,13 @@ section{scroll-margin-top:90px}
 .qc.sb blockquote{padding-right:190px}@media (max-width:640px){.qc.sb blockquote{padding-right:0}}
 .qc.sb.lo{max-width:620px;margin:0}
 .foot-q .qc.sb{margin:0 auto 34px;text-align:left}
+.dc-f{align-items:flex-start;padding-top:2px}
+.dc .dc-q{margin:0;max-width:none;flex:1;min-width:0;font:italic 400 12.5px/1.5 Inter,sans-serif;color:#a9a5b3}
+.dc-q .qt::before{content:"\201C";font:700 15px Georgia,serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:3px}
+.dc-q .who{font:normal 600 11px "Fira Code",monospace;color:var(--blue);white-space:nowrap}
+.dc-q .src{font:normal 400 10.5px "Fira Code",monospace;color:#6f6b7a}
+.dc-note{flex:none;max-width:120px;text-align:right;font-size:10.5px;line-height:1.4;color:#6f6b7a}
+@media (max-width:520px){.dc-f{flex-direction:column;gap:6px}.dc-note{max-width:none;text-align:left}}
 </style>
 </head>
 <body>
@@ -224,12 +231,10 @@ section{scroll-margin-top:90px}
     <li><span class="dc-k">TDS</span><span class="dc-w" data-g="tds">&nbsp;</span><span class="dc-n" data-n="tds"></span></li>
     <li><span class="dc-k">Income tax</span><span class="dc-w" data-g="it">&nbsp;</span><span class="dc-n" data-n="it"></span></li>
   </ul>
-  <div class="dc-f"><span>Updates every second</span><span>Statutory dates; extensions by notification are not shown</span></div></div></div>
+  <div class="dc-f"><p class="dc-q" title="Quote of the day, changes at 12:00 am IST"><span class="qt">&nbsp;</span> <span class="who"></span> <span class="src"></span></p><span class="dc-note">Statutory dates; extensions not shown</span></div></div></div>
     
   </div>
 </section>
-
-<div class="qwrap" style="max-width:720px;margin:0 auto 10px"><figure class="qc sb" aria-live="polite"><span class="qm o" aria-hidden="true">&ldquo;</span><span class="qm c" aria-hidden="true">&rdquo;</span><blockquote class="qt">&nbsp;</blockquote><figcaption><span class="who">&nbsp;</span><span class="src">&nbsp;</span></figcaption><div class="qbar"><span class="qday">Quote of the day</span><button type="button" class="qcopy">Copy</button><span class="qn"></span></div></figure></div>
 
 <section id="about">
   <div class="sec">&lt;/About&gt; <span class="cm">// Section 2: Definitions</span></div>
@@ -378,7 +383,7 @@ section{scroll-margin-top:90px}
 </script>
 <script>
 /* Quote of the day: changes at 12:00 am India time. A fixed shuffled order is used, so every quote is shown once before any repeats. */
-(function(){var Q=[["In this world nothing can be said to be certain, except death and taxes.", "Benjamin Franklin", "letter to Jean-Baptiste Le Roy, 1789"], ["The subjects of every state ought to contribute towards the support of the government, as nearly as possible, in proportion to their respective abilities.", "Adam Smith", "The Wealth of Nations, Book V, 1776"], ["The tax which each individual is bound to pay ought to be certain, and not arbitrary.", "Adam Smith", "The Wealth of Nations, Book V, 1776"], ["Taxes are what we pay for civilized society.", "Oliver Wendell Holmes Jr.", "Compania General de Tabacos v. Collector, 1927"], ["Any one may so arrange his affairs that his taxes shall be as low as possible.", "Judge Learned Hand", "Helvering v. Gregory, 1934"], ["He collected taxes from his people only for their good, as the sun draws up water only to give it back a thousandfold.", "Kalidasa", "Raghuvamsha 1.18, in translation"], ["That is a king who can acquire wealth, store it, guard it and spend it wisely.", "Thiruvalluvar", "Thirukkural 385, in translation"], ["Beware of little expenses; a small leak will sink a great ship.", "Benjamin Franklin", "The Way to Wealth, 1758"], ["Diligence is the mother of good luck.", "Benjamin Franklin", "The Way to Wealth, 1758"], ["Lost time is never found again.", "Benjamin Franklin", "The Way to Wealth, 1758"], ["Well done is better than well said.", "Benjamin Franklin", "Poor Richard's Almanack, 1737"], ["Arise, awake, and stop not till the goal is reached.", "Swami Vivekananda", "after the Katha Upanishad"], ["You have a right to your work, but never to its fruits.", "Bhagavad Gita", "2.47, in translation"], ["Is it not pleasant to learn with a constant perseverance and application?", "Confucius", "Analects 1.1, Legge's translation"]],r=document.querySelector('.qc');if(!r)return;
+(function(){var Q=[["In this world nothing can be said to be certain, except death and taxes.", "Benjamin Franklin", "letter to Jean-Baptiste Le Roy, 1789"], ["The subjects of every state ought to contribute towards the support of the government, as nearly as possible, in proportion to their respective abilities.", "Adam Smith", "The Wealth of Nations, Book V, 1776"], ["The tax which each individual is bound to pay ought to be certain, and not arbitrary.", "Adam Smith", "The Wealth of Nations, Book V, 1776"], ["Taxes are what we pay for civilized society.", "Oliver Wendell Holmes Jr.", "Compania General de Tabacos v. Collector, 1927"], ["Any one may so arrange his affairs that his taxes shall be as low as possible.", "Judge Learned Hand", "Helvering v. Gregory, 1934"], ["He collected taxes from his people only for their good, as the sun draws up water only to give it back a thousandfold.", "Kalidasa", "Raghuvamsha 1.18, in translation"], ["That is a king who can acquire wealth, store it, guard it and spend it wisely.", "Thiruvalluvar", "Thirukkural 385, in translation"], ["Beware of little expenses; a small leak will sink a great ship.", "Benjamin Franklin", "The Way to Wealth, 1758"], ["Diligence is the mother of good luck.", "Benjamin Franklin", "The Way to Wealth, 1758"], ["Lost time is never found again.", "Benjamin Franklin", "The Way to Wealth, 1758"], ["Well done is better than well said.", "Benjamin Franklin", "Poor Richard's Almanack, 1737"], ["Arise, awake, and stop not till the goal is reached.", "Swami Vivekananda", "after the Katha Upanishad"], ["You have a right to your work, but never to its fruits.", "Bhagavad Gita", "2.47, in translation"], ["Is it not pleasant to learn with a constant perseverance and application?", "Confucius", "Analects 1.1, Legge's translation"]],r=document.querySelector('.dc-q');if(!r)return;
 var ord=Q.map(function(_,k){return k}),seed=20261220;
 for(var k=ord.length-1;k>0;k--){seed=(seed*1103515245+12345)%2147483648;var j=seed%(k+1),t=ord[k];ord[k]=ord[j];ord[j]=t}
 var last=-1;
@@ -386,8 +391,6 @@ function dayIST(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolka
 return Math.floor(Date.UTC(+p.year,+p.month-1,+p.day)/864e5)}
 function show(){try{var d=dayIST();if(d===last)return;last=d;var q=Q[ord[((d%Q.length)+Q.length)%Q.length]];
 r.querySelector('.qt').textContent=q[0];r.querySelector('.who').textContent='\u2014 '+q[1];r.querySelector('.src').textContent=q[2]}catch(e){}}
-r.querySelector('.qcopy').onclick=function(){var t='\u201c'+r.querySelector('.qt').textContent+'\u201d '+r.querySelector('.who').textContent+' ('+r.querySelector('.src').textContent+')';
-try{navigator.clipboard.writeText(t);this.textContent='Copied';var s=this;setTimeout(function(){s.textContent='Copy'},1200)}catch(e){}};
 show();setInterval(show,30000);})();
 </script>
 </body>

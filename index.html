@@ -121,6 +121,40 @@ section{scroll-margin-top:90px}
   .info{padding:26px 22px}.tool h3{font-size:24px}
   .shot{min-height:200px}
 }
+
+.dc{width:100%;max-width:560px;background:#0d0f17;border:1px solid var(--line);border-radius:22px;padding:22px 24px 16px;box-shadow:0 30px 70px -35px rgba(107,197,248,.45);font-family:Inter,system-ui,sans-serif;box-sizing:border-box}
+.dc-h{display:flex;align-items:center;gap:12px}
+.dc-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:700 15px "Fira Code",monospace;color:#0b0b12;background:var(--grad);flex:none}
+.dc-t{flex:1;min-width:0}.dc-t b{display:block;font-size:16px;color:var(--ink);font-weight:600}.dc-t span{font-size:12px;color:var(--muted)}
+.dc-tg{display:flex;background:#161a26;border:1px solid var(--line);border-radius:999px;padding:3px}
+.dc-tg button{all:unset;cursor:pointer;font:500 12px "Fira Code",monospace;color:var(--muted);padding:5px 11px;border-radius:999px}
+.dc-tg button[aria-pressed=true]{background:#232a3b;color:var(--blue)}
+.dc-tg button:focus-visible{outline:2px solid var(--blue)}
+.dc-m{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:18px 0 14px}
+.dc-time{font:600 56px/1 Inter,sans-serif;letter-spacing:-.02em;color:#f3f1f6;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dc-time small{font-size:16px;font-weight:600;color:var(--muted);margin-left:6px;letter-spacing:0}
+.dc-d{text-align:right;color:var(--muted);font-size:14px;line-height:1.5;white-space:nowrap}.dc-24{display:block;font:500 12px "Fira Code",monospace;color:var(--blue)}.dc-d b{display:block;color:#cfcbd6;font-weight:500;font-size:15px}
+.dc-list{border-top:1px solid var(--line);margin:0;padding:6px 0 0;list-style:none}
+.dc-list li{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.dc-k{font:600 11px "Fira Code",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--purple)}
+.dc-w{font-size:14px;color:#e6e3ec;min-width:0}.dc-w i{display:block;font:normal 11px "Fira Code",monospace;color:#7d7a87;margin-top:2px}
+.dc-n{font:600 12px "Fira Code",monospace;padding:4px 9px;border-radius:999px;background:rgba(107,197,248,.12);color:#bfe7ff;white-space:nowrap}
+.dc-n.soon{background:rgba(207,89,230,.16);color:#f0c4ff}.dc-n.today{background:var(--grad);color:#0b0b12}
+.dc-f{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:11.5px;color:#7d7a87}
+@media (max-width:520px){.dc{padding:18px 16px 14px}.dc-time{font-size:40px}.dc-m{flex-direction:column;align-items:flex-start}.dc-d{text-align:left}.dc-list li{grid-template-columns:72px 1fr}.dc-n{grid-column:2;justify-self:start}.dc-tg button{padding:4px 8px}}
+.dc.mini{padding:14px 18px 10px;border-radius:16px;max-width:none}
+.dc.mini .dc-h .dc-t span,.dc.mini .dc-f{display:none}.dc.mini .dc-ic{width:34px;height:34px;border-radius:9px;font-size:13px}
+.dc.mini .dc-m{margin:10px 0 8px}.dc.mini .dc-time{font-size:38px}.dc.mini .dc-d{font-size:12px}.dc.mini .dc-d b{font-size:13px}
+.dc.mini .dc-list li{grid-template-columns:78px 1fr auto;padding:6px 0}.dc.mini .dc-w{font-size:12.5px}.dc.mini .dc-w i{font-size:10px}
+.sw{position:absolute;right:0;top:0;width:100%;max-width:500px}
+.sw .ed,.sw .dc{position:relative;top:auto;max-width:none}.sw .dc{min-height:262px}
+.sw-tabs{display:flex;gap:6px;margin-bottom:8px;justify-content:flex-end}
+.sw-tabs button{all:unset;cursor:pointer;font:500 12px "Fira Code",monospace;color:var(--muted);padding:5px 12px;border:1px solid var(--line);border-radius:999px}
+.sw-tabs button.on{color:#0b0b12;background:var(--grad);border-color:transparent}
+@media (max-width:1000px){.sw{position:relative}}
+.art{height:auto;display:flex;align-items:center}
+.sw{position:relative;top:auto;right:auto;margin-left:auto}
+.sw .ed,.sw .dc{min-height:300px;box-sizing:border-box}.sw .dc{display:flex;flex-direction:column;justify-content:space-between}
 </style>
 </head>
 <body>
@@ -144,7 +178,7 @@ section{scroll-margin-top:90px}
   <a class="cta" href="#tools">Tools.list(FY 2026-27) &darr;</a>
   </div>
   <div class="art" aria-hidden="true">
-    <div class="ed">
+    <div class="sw"><div class="sw-tabs" role="tablist"><button type="button" class="on" data-p="ed">gstr3b.js</button><button type="button" data-p="dc">due-dates</button></div><div class="sw-p" data-p="ed"><div class="ed">
       <div class="edbar"><i></i><i></i><i></i><span>gstr3b.js</span></div>
 <pre><span class="c">// GSTR-3B · return for the month</span>
 <span class="k">const</span> itc = gstr2b.<span class="f">eligible</span>();     <span class="c">// s.16(2)</span>
@@ -157,11 +191,20 @@ itc.<span class="f">reverse</span>(<span class="n">Rule42</span>, <span class="n
 <span class="k">await</span> tally.<span class="f">post</span>(je, { verify: <span class="b">true</span> });
 <span class="f">assert</span>(books.dr === books.cr);  <span class="ok">&#10003; tallied</span></pre>
     </div>
-    <div class="tac">
-      <div class="tah">Bank A/c</div>
-      <div class="tag2"><div><b>Dr.</b><span>To Balance b/d</span><span>To Sales</span></div><div><b>Cr.</b><span>By GST paid</span><span>By Balance c/d</span></div></div>
+    </div><div class="sw-p" data-p="dc" hidden><div class="dc mini" aria-label="India time and the next GST, TDS and income-tax due dates">
+  <div class="dc-h"><div class="dc-ic">&#8377;</div>
+    <div class="dc-t"><b>Due-date clock</b><span>India time &middot; next GST, TDS and income-tax dates</span></div>
     </div>
-    <div class="stamp"><span>ITC<br><b>Rule 42</b></span></div>
+  <div class="dc-m"><div class="dc-time"><span class="dc-hms">--:--:--</span><small class="dc-ap"></small></div>
+    <div class="dc-d"><b class="dc-date">&nbsp;</b><span class="dc-day">&nbsp;</span><span class="dc-24">&nbsp;</span></div></div>
+  <ul class="dc-list">
+    <li><span class="dc-k">GST</span><span class="dc-w" data-g="gst">&nbsp;</span><span class="dc-n" data-n="gst"></span></li>
+    <li><span class="dc-k">TDS</span><span class="dc-w" data-g="tds">&nbsp;</span><span class="dc-n" data-n="tds"></span></li>
+    <li><span class="dc-k">Income tax</span><span class="dc-w" data-g="it">&nbsp;</span><span class="dc-n" data-n="it"></span></li>
+  </ul>
+  <div class="dc-f"><span>Updates every second</span><span>Statutory dates; extensions by notification are not shown</span></div>
+</div></div></div>
+    
   </div>
 </section>
 
@@ -251,5 +294,64 @@ itc.<span class="f">reverse</span>(<span class="n">Rule42</span>, <span class="n
     <p class="small">Concept by Avinash G · Built with Claude (Anthropic) · Layout after <a href="https://github.com/vinodjangid07/vinodjangid07.github.io">Vinod Jangid's portfolio</a> (MIT)</p>
   </div>
 </footer>
+<script>document.querySelectorAll('.sw-tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.sw-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.sw-p').forEach(function(p){p.hidden=p.dataset.p!==b.dataset.p})}})</script>
+<script>
+/* Due-date clock. Statutory due dates only; a date extended by notification is not reflected.
+   GST: GSTR-1 11th (s.37 CGST Act, Rule 59); GSTR-3B 20th for monthly filers (s.39(1), Rule 61; QRMP 22nd/24th);
+        GSTR-9 31 Dec (s.44, Rule 80).
+   TDS: deposit by the 7th of next month, 30 Apr for March (Rule 218, Income-tax Rules, 2026);
+        quarterly statements 31 Jul, 31 Oct, 31 Jan, 31 May.
+   Income tax: advance tax 15 Jun, 15 Sep, 15 Dec, 15 Mar (s.408, Income-tax Act, 2025);
+        return 31 Jul (ITR-1/2), 31 Aug (business, no audit), 31 Oct (audit) (s.263(1)). */
+(function(){
+  var root=document.querySelector('.dc'); if(!root) return;
+  var h12=true;
+  var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function ist(){var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:false,weekday:'long'}),p={};
+    f.formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return {y:+p.year,m:+p.month,d:+p.day,h:+p.hour%24,mi:p.minute,s:p.second,wd:p.weekday}}
+  function U(y,m,d){return Date.UTC(y,m-1,d)}
+  function gen(y,m){ // list of [utc, label, law] from month m of year y for about 14 months
+    var g=[],t=[],it=[];
+    for(var k=-1;k<14;k++){var mm=((m-1+k)%12+12)%12+1, yy=y+Math.floor((m-1+k)/12), pm=mm===1?12:mm-1, py=mm===1?yy-1:yy;
+      g.push([U(yy,mm,11),'GSTR-1 for '+M[pm-1]+' '+py,'s.37, Rule 59']);
+      g.push([U(yy,mm,20),'GSTR-3B for '+M[pm-1]+' '+py,'s.39(1), Rule 61 (monthly)']);
+      if(mm===12) g.push([U(yy,12,31),'GSTR-9 / 9C for FY '+(yy-2)+'-'+String(yy-1).slice(2),'s.44, Rule 80']);
+      t.push(mm===4?[U(yy,4,30),'TDS deposit for Mar '+yy,'Rule 218, IT Rules 2026']:[U(yy,mm,7),'TDS deposit for '+M[pm-1]+' '+py,'Rule 218, IT Rules 2026']);
+      if(mm===7) t.push([U(yy,7,31),'TDS return, Q1 (Apr-Jun)','quarterly statement']);
+      if(mm===10) t.push([U(yy,10,31),'TDS return, Q2 (Jul-Sep)','quarterly statement']);
+      if(mm===1) t.push([U(yy,1,31),'TDS return, Q3 (Oct-Dec)','quarterly statement']);
+      if(mm===5) t.push([U(yy,5,31),'TDS return, Q4 (Jan-Mar)','quarterly statement']);
+      if(mm===6) it.push([U(yy,6,15),'Advance tax, 1st instalment (15%)','s.408, IT Act 2025']);
+      if(mm===9) it.push([U(yy,9,15),'Advance tax, 2nd instalment (45%)','s.408, IT Act 2025']);
+      if(mm===12) it.push([U(yy,12,15),'Advance tax, 3rd instalment (75%)','s.408, IT Act 2025']);
+      if(mm===3) it.push([U(yy,3,15),'Advance tax, last instalment (100%)','s.408, IT Act 2025']);
+      if(mm===7) it.push([U(yy,7,31),'ITR, no audit (ITR-1 / ITR-2)','s.263(1), IT Act 2025']);
+      if(mm===8) it.push([U(yy,8,31),'ITR, business without audit','s.263(1), IT Act 2025']);
+      if(mm===10) it.push([U(yy,10,31),'ITR, audit cases','s.263(1), IT Act 2025']);
+    }
+    return {gst:g,tds:t,it:it};
+  }
+  function next(list,today){list.sort(function(a,b){return a[0]-b[0]});for(var i=0;i<list.length;i++) if(list[i][0]>=today) return list[i];return null}
+  function fmt(u){var d=new Date(u);return d.getUTCDate()+' '+M[d.getUTCMonth()]+' '+d.getUTCFullYear()}
+  var last='';
+  function tick(){try{
+    var n=ist(), hh=n.h, ap='';
+    if(h12){ap=hh>=12?'PM':'AM';hh=hh%12||12}
+    root.querySelector('.dc-hms').textContent=String(hh).padStart(2,'0')+':'+n.mi+':'+n.s;
+    root.querySelector('.dc-ap').textContent=ap;root.querySelector('.dc-24').textContent=String(n.h).padStart(2,'0')+':'+n.mi+' hrs IST';
+    var key=n.y+'-'+n.m+'-'+n.d; if(key===last) return; last=key;
+    root.querySelector('.dc-date').textContent=M[n.m-1]+' '+n.d+', '+n.y; root.querySelector('.dc-day').textContent=n.wd;
+    var today=U(n.y,n.m,n.d), L=gen(n.y,n.m);
+    ['gst','tds','it'].forEach(function(k){var x=next(L[k],today), w=root.querySelector('[data-g='+k+']'), b=root.querySelector('[data-n='+k+']');
+      if(!x){w.textContent='';b.textContent='';return}
+      var days=Math.round((x[0]-today)/864e5);
+      w.innerHTML=x[1]+' &middot; '+fmt(x[0])+'<i>'+x[2]+'</i>';
+      b.textContent=days===0?'Due today':days===1?'Tomorrow':'in '+days+' days';
+      b.className='dc-n'+(days===0?' today':days<=7?' soon':'');
+    });
+  }catch(e){}}
+  tick(); setInterval(tick,1000);
+})();
+</script>
 </body>
 </html>

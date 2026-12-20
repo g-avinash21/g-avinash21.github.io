@@ -152,6 +152,44 @@ section{scroll-margin-top:90px}
 .art{height:auto;display:flex;align-items:center}
 .sw{position:relative;top:auto;right:auto;margin-left:auto}
 .sw .ed,.sw .dc{min-height:300px;box-sizing:border-box}.sw .dc{display:flex;flex-direction:column;justify-content:space-between}
+
+.qsec{padding:30px 0 70px}
+.qc{position:relative;width:100%;margin:0 0 22px;padding:26px 30px 16px;box-sizing:border-box;text-align:center}
+.qc .qm{position:absolute;font:800 54px/1 Georgia,serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.qc .qm.o{left:12px;top:4px}.qc .qm.c{right:12px;bottom:-16px}
+.qc blockquote{margin:0;font:500 15.5px/1.55 Inter,sans-serif;color:#ece7e1;min-height:4.65em;display:flex;align-items:center;justify-content:center;transition:opacity .25s}
+.qc .who{display:block;margin-top:8px;font:600 12.5px "Fira Code",monospace;color:var(--blue)}
+.qc .src{display:block;margin-top:2px;font:400 11px "Fira Code",monospace;color:#7d7a87}
+.qc .qbar{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px}
+.qc .qbar button{all:unset;cursor:pointer;font:500 12.5px "Fira Code",monospace;color:var(--ink);padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);font-size:11.5px}
+.qc .qbar button:hover{border-color:var(--blue)}.qc .qbar button:focus-visible{outline:2px solid var(--blue)}
+.qc .qbar .p{background:rgba(107,197,248,.14);border-color:rgba(107,197,248,.4);color:#bfe7ff}
+.qc .qn{font:400 12px "Fira Code",monospace;color:#7d7a87;margin-left:6px}
+/* style A: double dotted frame */
+.qc.sa{border:3px dotted rgba(207,89,230,.75);border-radius:18px;box-shadow:0 0 40px -12px rgba(207,89,230,.6)}
+.qc.sa::before{content:"";position:absolute;inset:8px -9px -9px 8px;border:3px dotted rgba(107,197,248,.55);border-radius:20px;pointer-events:none;z-index:-1}
+/* style B: speech bubble */
+.qc.sb{background:var(--bg2);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 70px -35px rgba(128,0,255,.6)}
+.qc.sb::after{content:"";position:absolute;left:40px;bottom:-10px;width:20px;height:20px;background:var(--bg2);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+/* style C: glowing gradient edge */
+.qc.sc{border-radius:22px;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(120deg,#6bc5f8,#cf59e6) border-box;border:2px solid transparent;box-shadow:0 0 50px -14px rgba(107,197,248,.55),0 0 70px -20px rgba(207,89,230,.5)}
+@media (max-width:640px){.qc{padding:24px 18px 14px}.qc blockquote{font-size:14.5px}}
+@media (prefers-reduced-motion:reduce){.qc blockquote{transition:none}}
+.qc{margin:0 0 26px;max-width:none}.sw{width:100%%;max-width:500px}
+.qc.sb{padding:14px 20px 12px;margin:0 0 20px;border-radius:16px;text-align:left;box-shadow:0 20px 50px -35px rgba(128,0,255,.6)}
+.qc.sb::after{left:34px;bottom:-8px;width:14px;height:14px}
+.qc.sb .qm{font-size:30px}.qc.sb .qm.o{left:12px;top:8px}.qc.sb .qm.c{display:none}
+.qc.sb blockquote{font-size:13.5px;line-height:1.5;min-height:3em;justify-content:flex-start;padding-left:24px;color:#d8d4e0}
+.qc.sb figcaption{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;padding-left:24px;margin-top:4px}
+.qc.sb .who{display:inline;margin:0;font-size:11.5px}.qc.sb .src{display:inline;margin:0;font-size:10.5px}
+.qc.sb .qbar{position:absolute;right:12px;top:10px;margin:0;gap:4px}
+.qc.sb .qbar button{padding:2px 9px;font-size:10.5px}.qc.sb .qn{display:none}
+.qc.sb blockquote{padding-right:64px}
+@media (max-width:640px){.qc.sb blockquote{padding-right:0}.qc.sb .qbar{position:static;justify-content:flex-start;margin:8px 0 0 24px}}
+.qc.sb .qday{font:500 10px "Fira Code",monospace;color:#7d7a87;margin-right:4px;text-transform:uppercase;letter-spacing:.06em}
+.qc.sb blockquote{padding-right:190px}@media (max-width:640px){.qc.sb blockquote{padding-right:0}}
+.qc.sb.lo{max-width:620px;margin:0}
+.foot-q .qc.sb{margin:0 auto 34px;text-align:left}
 </style>
 </head>
 <body>
@@ -175,7 +213,7 @@ section{scroll-margin-top:90px}
   <a class="cta" href="#tools">Tools.list(FY 2026-27) &darr;</a>
   </div>
   <div class="art" aria-hidden="true">
-    <div class="sw"><div class="dc mini" aria-label="India time and the next GST, TDS and income-tax due dates">
+    <div class="sw"><div class="dc" aria-label="India time and the next GST, TDS and income-tax due dates">
   <div class="dc-h"><div class="dc-ic">&#8377;</div>
     <div class="dc-t"><b>Due-date clock</b><span>India time &middot; next GST, TDS and income-tax dates</span></div>
     </div>
@@ -190,6 +228,8 @@ section{scroll-margin-top:90px}
     
   </div>
 </section>
+
+<div class="qwrap" style="max-width:720px;margin:0 auto 10px"><figure class="qc sb" aria-live="polite"><span class="qm o" aria-hidden="true">&ldquo;</span><span class="qm c" aria-hidden="true">&rdquo;</span><blockquote class="qt">&nbsp;</blockquote><figcaption><span class="who">&nbsp;</span><span class="src">&nbsp;</span></figcaption><div class="qbar"><span class="qday">Quote of the day</span><button type="button" class="qcopy">Copy</button><span class="qn"></span></div></figure></div>
 
 <section id="about">
   <div class="sec">&lt;/About&gt; <span class="cm">// Section 2: Definitions</span></div>
@@ -335,6 +375,20 @@ section{scroll-margin-top:90px}
   }catch(e){}}
   tick(); setInterval(tick,1000);
 })();
+</script>
+<script>
+/* Quote of the day: changes at 12:00 am India time. A fixed shuffled order is used, so every quote is shown once before any repeats. */
+(function(){var Q=[["In this world nothing can be said to be certain, except death and taxes.", "Benjamin Franklin", "letter to Jean-Baptiste Le Roy, 1789"], ["The subjects of every state ought to contribute towards the support of the government, as nearly as possible, in proportion to their respective abilities.", "Adam Smith", "The Wealth of Nations, Book V, 1776"], ["The tax which each individual is bound to pay ought to be certain, and not arbitrary.", "Adam Smith", "The Wealth of Nations, Book V, 1776"], ["Taxes are what we pay for civilized society.", "Oliver Wendell Holmes Jr.", "Compania General de Tabacos v. Collector, 1927"], ["Any one may so arrange his affairs that his taxes shall be as low as possible.", "Judge Learned Hand", "Helvering v. Gregory, 1934"], ["He collected taxes from his people only for their good, as the sun draws up water only to give it back a thousandfold.", "Kalidasa", "Raghuvamsha 1.18, in translation"], ["That is a king who can acquire wealth, store it, guard it and spend it wisely.", "Thiruvalluvar", "Thirukkural 385, in translation"], ["Beware of little expenses; a small leak will sink a great ship.", "Benjamin Franklin", "The Way to Wealth, 1758"], ["Diligence is the mother of good luck.", "Benjamin Franklin", "The Way to Wealth, 1758"], ["Lost time is never found again.", "Benjamin Franklin", "The Way to Wealth, 1758"], ["Well done is better than well said.", "Benjamin Franklin", "Poor Richard's Almanack, 1737"], ["Arise, awake, and stop not till the goal is reached.", "Swami Vivekananda", "after the Katha Upanishad"], ["You have a right to your work, but never to its fruits.", "Bhagavad Gita", "2.47, in translation"], ["Is it not pleasant to learn with a constant perseverance and application?", "Confucius", "Analects 1.1, Legge's translation"]],r=document.querySelector('.qc');if(!r)return;
+var ord=Q.map(function(_,k){return k}),seed=20261220;
+for(var k=ord.length-1;k>0;k--){seed=(seed*1103515245+12345)%2147483648;var j=seed%(k+1),t=ord[k];ord[k]=ord[j];ord[j]=t}
+var last=-1;
+function dayIST(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+return Math.floor(Date.UTC(+p.year,+p.month-1,+p.day)/864e5)}
+function show(){try{var d=dayIST();if(d===last)return;last=d;var q=Q[ord[((d%Q.length)+Q.length)%Q.length]];
+r.querySelector('.qt').textContent=q[0];r.querySelector('.who').textContent='\u2014 '+q[1];r.querySelector('.src').textContent=q[2]}catch(e){}}
+r.querySelector('.qcopy').onclick=function(){var t='\u201c'+r.querySelector('.qt').textContent+'\u201d '+r.querySelector('.who').textContent+' ('+r.querySelector('.src').textContent+')';
+try{navigator.clipboard.writeText(t);this.textContent='Copied';var s=this;setTimeout(function(){s.textContent='Copy'},1200)}catch(e){}};
+show();setInterval(show,30000);})();
 </script>
 </body>
 </html>

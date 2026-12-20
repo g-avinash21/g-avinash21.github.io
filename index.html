@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avinash G · Desk tools for a tax office</title>
+<meta name="description" content="Free offline tools for a CA office: TallyPrime, GST, bank statements and loans. Each is one HTML file; client files never leave your computer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout and look adapted from vinodjangid07.github.io by Vinod Jangid (MIT License, (c) 2024). */
+:root{
+  --bg:#0b0b12;--bg2:#12121c;--ink:#ece7e1;--muted:#a3a0ad;--line:rgba(255,255,255,.09);
+  --blue:#6bc5f8;--purple:#cf59e6;--violet:#8000ff;--grad:linear-gradient(90deg,#6bc5f8,#cf59e6);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,"Segoe UI",sans-serif;line-height:1.6;
+  background-image:radial-gradient(1100px 600px at 85% -10%,rgba(128,0,255,.22),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(107,197,248,.08),transparent 60%);background-attachment:fixed}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+nav{position:sticky;top:16px;z-index:5;margin:16px auto 0;max-width:1080px;padding:0 32px}
+nav .bar{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(18,18,28,.72);backdrop-filter:blur(10px)}
+.logo{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:600 14px "Fira Code",monospace;background:var(--grad);color:#0b0b12;text-decoration:none}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav a.t{font:400 13px "Fira Code",monospace;color:var(--muted);text-decoration:none}
+nav a.t:hover{color:var(--ink)}
+.hero{padding:120px 0 110px}
+.hi{font:500 20px "Fira Code",monospace;color:var(--muted);margin:0 0 6px}
+h1{margin:0;font-size:64px;line-height:1.08;font-weight:800;letter-spacing:-.025em}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:620px;color:var(--muted);font-size:17px;margin:22px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{font:400 12px "Fira Code",monospace;color:var(--ink);border:1px solid var(--line);background:rgba(255,255,255,.03);padding:5px 11px;border-radius:999px}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:34px;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;color:#fff;background:linear-gradient(82deg,#965de9,#6358ee);box-shadow:0 10px 30px -12px rgba(128,0,255,.7)}
+.cta:hover{filter:brightness(1.1)}
+.sec{display:flex;align-items:center;gap:18px;margin:0 0 40px;font:500 22px "Fira Code",monospace;color:var(--ink)}
+.sec::after{content:"";height:1px;width:220px;background:linear-gradient(90deg,var(--line),transparent)}
+section{padding:40px 0 70px}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+.about p{margin:0 0 14px;color:#cfcbd6}
+.facts{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--bg2)}
+.facts div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.facts div:last-child{border:0}
+.facts span{color:var(--muted)}
+.tool{display:grid;grid-template-columns:1fr 1.15fr;gap:0;border:1px solid var(--line);border-radius:20px;background:var(--bg2);overflow:hidden;margin:0 0 34px;transition:transform .25s,border-color .25s}
+.tool:hover{transform:translateY(-3px);border-color:rgba(207,89,230,.45)}
+.info{padding:36px 34px}
+.ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(128,0,255,.18);color:var(--blue)}
+.ic svg{width:18px;height:18px}
+.tool h3{margin:16px 0 2px;font-size:28px;letter-spacing:-.01em}
+.tag{font:400 12px "Fira Code",monospace;color:var(--purple)}
+.tool p{color:var(--muted);font-size:15px;margin:14px 0}
+.tool ul{margin:0 0 22px;padding-left:18px;color:#c9c5d1;font-size:14px}
+.tool li{margin:3px 0}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.04)}
+.btn:hover{border-color:var(--blue)}
+.btn.p{background:rgba(107,197,248,.14);border-color:rgba(107,197,248,.4);color:#bfe7ff}
+.shot{position:relative;background:#1a1a26;min-height:300px}
+.shot img{position:absolute;inset:26px 0 0 26px;width:calc(100% - 26px);height:calc(100% - 26px);object-fit:cover;object-position:left top;border-top-left-radius:12px;box-shadow:-10px -6px 40px rgba(0,0,0,.45)}
+.note{border:1px solid var(--line);border-radius:16px;padding:20px 24px;color:#cfcbd6;font-size:14px;background:var(--bg2)}
+.note b{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:70px 0 40px;text-align:center}
+.quote{font:400 22px "Fira Code",monospace;color:#cfcbd6;margin:0}
+.get{font:600 15px "Fira Code",monospace;margin:22px 0 18px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.soc{display:flex;justify-content:center;gap:12px}
+.soc a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink)}
+.soc a:hover{border-color:var(--purple)}
+.soc svg{width:18px;height:18px}
+.small{margin-top:40px;font-size:12px;color:#7d7a87}
+.small a{color:#a3a0ad}
+@media (max-width:860px){
+  h1{font-size:44px}.about,.tool{grid-template-columns:1fr}.shot{min-height:220px}nav ul{display:none}.hero{padding:80px 0}
+}
+.role{font:500 26px Inter,sans-serif!important;color:var(--ink)!important;margin:14px 0 0!important;letter-spacing:-.01em}
+.role span{color:var(--purple)}
+.badge{display:inline-block;font:500 13px "Fira Code",monospace;color:#bfe7ff;border:1px solid rgba(107,197,248,.4);background:rgba(107,197,248,.1);padding:6px 14px;border-radius:999px;margin-bottom:22px}
+.itrow{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.itcard{border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:14px 18px;max-width:300px}
+.itcard .k{font:600 30px "Fira Code",monospace;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.itcard .v{font-size:14px;color:var(--muted);margin-top:6px}
+.itcard .v strong{color:var(--ink);font-weight:600}
+.plus{align-self:center;font:500 28px "Fira Code",monospace;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav><div class="bar">
+  <a class="logo" href="#home" aria-label="Home">AG</a>
+  <ul>
+    <li><a class="t" href="#home">&lt;/Home&gt;</a></li>
+    <li><a class="t" href="#about">&lt;/About&gt;</a></li>
+    <li><a class="t" href="#tools">&lt;/Tools&gt;</a></li>
+  </ul>
+</div></nav>
+
+<div class="wrap">
+<section class="hero" id="home">
+  <p class="hi">Namaste(); I'm</p>
+  <h1><span class="g">Avinash G.</span><br>I work in IT.</h1>
+  <p class="role"><span>Income Tax</span>, and <span>Information Technology</span>.</p>
+  <p>Studying for CA Final in Bengaluru and working in our family's tax practice. I build free tools for a CA office's everyday work: TallyPrime, GST, bank statements and loans. Each is one HTML file; client files never leave your computer.</p>
+  <div class="chips"><span class="chip">CA Final student</span><span class="chip">works offline</span><span class="chip">nothing uploaded</span><span class="chip">every legal point cited</span></div>
+  <a class="cta" href="#tools">See the tools &darr;</a>
+</section>
+
+<section id="about">
+  <div class="sec">&lt;/About&gt;</div>
+  <div class="about">
+    <div>
+      <p>I'm a CA Final student in Bengaluru, working in our family's tax practice: GST returns, income-tax computations and books for over a hundred clients on TallyPrime.</p>
+      <p>The same jobs came back every month: reconciling banks, matching GSTR-2B, working out ITC reversal, closing the GST year. So I built tools for them, with Claude as my pair programmer.</p>
+      <p>The rule for every tool is <b>accuracy first</b>: check Tally before and after each entry, show the working, and cite the section, rule or notification behind every legal point.</p>
+    </div>
+    <div class="facts">
+      <div><span>Based in</span>Bengaluru</div>
+      <div><span>Works with</span>TallyPrime, GST portal</div>
+      <div><span>Tools</span>4, all free</div>
+      <div><span>Runs on</span>Your own computer</div>
+      <div><span>Source</span>Open on GitHub</div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="sec">&lt;/Tools&gt;</div>
+
+  <div class="tool">
+    <div class="info">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h6M7 12h10"/></svg></div>
+      <h3>Office Desk</h3>
+      <div class="tag">TallyPrime workbench</div>
+      <p>The office's daily work on TallyPrime, with every entry checked against Tally before and after it is posted.</p>
+      <ul><li>Bank, card and loan statements to Tally; bank reconciliation</li><li>GST abstract (GSTR-3B vs books), GSTR-2A / 2B to Tally, GST year-end close</li><li>Suspense clearing, TDS, supplier letters</li></ul>
+      <div class="btns"><a class="btn p" href="https://g-avinash21.github.io/office-desk/">Open &rarr;</a><a class="btn" href="https://github.com/g-avinash21/office-desk">Source &amp; download</a></div>
+    </div>
+    <div class="shot"><img src="img/office-desk.webp" alt="Office Desk screen"></div>
+  </div>
+
+  <div class="tool">
+    <div class="info">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 17 2 2 4-4"/></svg></div>
+      <h3>ITC Desk</h3>
+      <div class="tag">GST input tax credit reversal</div>
+      <p>Works out ITC reversal under Rules 42, 43 and 37 of the CGST Rules from TallyPrime exports or the GSTR-2B, with a written reason for every ledger.</p>
+      <ul><li>Each purchase ledger put in a Rule 42 bucket</li><li>Section 17(5) blocked credits by clause</li><li>Reverse-charge services by their nature</li></ul>
+      <div class="btns"><a class="btn p" href="https://github.com/g-avinash21/ITC-Desk/raw/main/index.html">Download &darr;</a><a class="btn" href="https://github.com/g-avinash21/ITC-Desk">Source &amp; manual</a></div>
+    </div>
+    <div class="shot"><img src="img/itc-desk.webp" alt="ITC Desk screen"></div>
+  </div>
+
+  <div class="tool">
+    <div class="info">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
+      <h3>GSTR-9 Desk</h3>
+      <div class="tag">Annual return and reconciliation</div>
+      <p>Prepares GSTR-9 and GSTR-9C from the portal's own summaries: fills every table, lists what to fix with the rupee amount, and gives the 9C upload JSON.</p>
+      <ul><li>Excel working where every figure is a formula</li><li>Portal entry list: only the cells to change</li><li>A4 working paper</li></ul>
+      <div class="btns"><a class="btn p" href="https://g-avinash21.github.io/GSTR-9-Desk/">Open &rarr;</a><a class="btn" href="https://github.com/g-avinash21/GSTR-9-Desk">Source &amp; guide</a></div>
+    </div>
+    <div class="shot"><img src="img/gstr9-desk.webp" alt="GSTR-9 Desk screen"></div>
+  </div>
+
+  <div class="tool">
+    <div class="info">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+      <h3>Fin Desk</h3>
+      <div class="tag">Financial statements and CMA data</div>
+      <p>Financial statements, CMA data and bank project reports for proprietorships, firms, LLPs, professionals and trusts.</p>
+      <ul><li>CMA data and project report covers</li><li>Reads TallyPrime</li><li>One file; data stays in the browser</li></ul>
+      <div class="btns"><a class="btn p" href="https://g-avinash21.github.io/FinDesk/FinDesk.html">Open &rarr;</a><a class="btn" href="https://github.com/g-avinash21/FinDesk">Source &amp; download</a></div>
+    </div>
+    <div class="shot"><img src="img/fin-desk.webp" alt="Fin Desk screen"></div>
+  </div>
+
+  <div class="note"><b>A word of care.</b> These tools prepare and check; they do not replace your judgement. Verify the output before filing a return or posting to a client's books.</div>
+</section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="quote">"Accuracy and Automation."</p>
+    <p class="get">GetInTouch();</p>
+    <div class="soc">
+      <a href="https://github.com/g-avinash21" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+      <a href="https://github.com/g-avinash21?tab=repositories" aria-label="All repositories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M8 7h8"/></svg></a>
+    </div>
+    <p class="small">Concept by Avinash G · Built with Claude (Anthropic) · Layout after <a href="https://github.com/vinodjangid07/vinodjangid07.github.io">Vinod Jangid's portfolio</a> (MIT)</p>
+  </div>
+</footer>
+</body>
+</html>

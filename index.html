@@ -232,6 +232,14 @@ section{scroll-margin-top:90px}
 .gb:focus-within>.gb-white::before{transform:translate(-50%,-50%) rotate(443deg);transition-duration:4s}
 .gb:focus-within>.gb-border::before{transform:translate(-50%,-50%) rotate(430deg);transition-duration:4s}
 @media (prefers-reduced-motion:reduce){.gb-l::before{transition:none}}
+/* gentle sweep: once every 8 seconds, without end; still on hover, focus and for reduced motion */
+.gb-glow::before{--gb:60deg}.gb-dark::before{--gb:82deg}.gb-white::before{--gb:83deg}.gb-border::before{--gb:70deg}
+@keyframes gbSweep{0%{transform:translate(-50%,-50%) rotate(var(--gb))}25%,100%{transform:translate(-50%,-50%) rotate(calc(var(--gb) + 360deg))}}
+.gb-l::before{animation:gbSweep 8s cubic-bezier(.45,0,.25,1) infinite}
+.gb-dark:nth-of-type(3)::before{animation-delay:.08s}.gb-dark:nth-of-type(4)::before{animation-delay:.16s}.gb-white::before{animation-delay:.1s}.gb-border::before{animation-delay:.05s}
+.gb:hover>.gb-l::before,.gb:focus-within>.gb-l::before{animation:none}
+@media (prefers-reduced-motion:reduce){.gb-l::before{animation:none}}
+
 </style>
 </head>
 <body>

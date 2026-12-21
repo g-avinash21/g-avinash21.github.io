@@ -25,7 +25,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,
   background-image:radial-gradient(1100px 600px at 85% -10%,rgba(128,0,255,.22),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(107,197,248,.08),transparent 60%);background-attachment:fixed}
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
-nav{position:sticky;top:16px;z-index:5;margin:16px auto 0;max-width:1080px;padding:0 32px}
+nav{position:sticky;top:16px;z-index:60;margin:16px auto 0;max-width:1080px;padding:0 32px}
 nav .bar{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(18,18,28,.72);backdrop-filter:blur(10px)}
 .logo{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:600 14px "Fira Code",monospace;background:var(--grad);color:#0b0b12;text-decoration:none}
 nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
@@ -239,6 +239,9 @@ section{scroll-margin-top:90px}
 .gb-dark:nth-of-type(3)::before{animation-delay:.08s}.gb-dark:nth-of-type(4)::before{animation-delay:.16s}.gb-white::before{animation-delay:.1s}.gb-border::before{animation-delay:.05s}
 @media (hover:hover){.gb:hover>.gb-l::before,.gb:focus-within>.gb-l::before{animation:none}}
 @media (prefers-reduced-motion:reduce){.gb-l::before{animation:none}}
+/* phones: the big blurred layers repaint on every scroll and tear the card; keep only the thin border there */
+@media (hover:none),(max-width:760px){.gb-glow,.gb-dark{display:none}.gb-white{filter:none;inset:-2px}.gb-border{filter:none}.gb-l::before{will-change:auto;backface-visibility:visible}.gb{transform:translateZ(0)}}
+
 /* flag days (IST): national days in saffron, white and green; 1 November (Karnataka Rajyotsava) in the Kannada flag's yellow and red */
 .gb.gb-in .gb-glow::before{background-image:conic-gradient(#000,#ff9933 5%,#000 38%,#000 50%,#138808 60%,#000 87%)}
 .gb.gb-in .gb-dark::before{background-image:conic-gradient(rgba(0,0,0,0),#a85a12,rgba(0,0,0,0) 10%,rgba(0,0,0,0) 50%,#0b5d06,rgba(0,0,0,0) 60%)}

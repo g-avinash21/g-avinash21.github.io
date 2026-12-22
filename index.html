@@ -253,6 +253,11 @@ section{scroll-margin-top:90px}
 .gb.gb-ka .gb-dark::before{background-image:conic-gradient(rgba(0,0,0,0),#8a7200,rgba(0,0,0,0) 10%,rgba(0,0,0,0) 50%,#7a1010,rgba(0,0,0,0) 60%)}
 .gb.gb-ka .gb-white::before{background-image:conic-gradient(rgba(0,0,0,0) 0%,#fff3a0,rgba(0,0,0,0) 8%,rgba(0,0,0,0) 50%,#ffb0a8,rgba(0,0,0,0) 58%)}
 .gb.gb-ka .gb-border::before{background-image:conic-gradient(#1c191c,#ffd700 5%,#1c191c 14%,#1c191c 50%,#d61f1f 60%,#1c191c 64%)}
+/* 21 March, every year: gold, rose, violet and aqua */
+.gb.gb-fest .gb-glow::before{background-image:conic-gradient(#000,#ffc53d 5%,#ff5c8a 14%,#000 38%,#000 50%,#9b6bff 58%,#2fd6c8 68%,#000 87%)}
+.gb.gb-fest .gb-dark::before{background-image:conic-gradient(rgba(0,0,0,0),#a8741a,#8f2f50 7%,rgba(0,0,0,0) 14%,rgba(0,0,0,0) 50%,#4d3399,#17766e 57%,rgba(0,0,0,0) 64%)}
+.gb.gb-fest .gb-white::before{background-image:conic-gradient(rgba(0,0,0,0) 0%,#ffe9a8,#ffc2d4 6%,rgba(0,0,0,0) 12%,rgba(0,0,0,0) 50%,#d9c8ff,#b5fff7 56%,rgba(0,0,0,0) 62%)}
+.gb.gb-fest .gb-border::before{background-image:conic-gradient(#1c191c,#ffc53d 5%,#ff5c8a 12%,#1c191c 20%,#1c191c 50%,#9b6bff 58%,#2fd6c8 66%,#1c191c 73%)}
 
 
 </style>
@@ -462,10 +467,10 @@ r.querySelector('.qt').textContent=q[0];r.querySelector('.who').textContent='\u2
 show();setInterval(show,30000);})();
 </script>
 <script>
-/* flag colours on the clock's border, by the date in India: 26 Jan, 15 Aug, 2 Oct national colours; 1 Nov Kannada flag */
+/* flag colours on the clock's border, by the date in India: 26 Jan, 15 Aug, 2 Oct national colours; 1 Nov Kannada flag; 21 Mar festive */
 (function(){var g=document.querySelector('.gb');if(!g)return;
 function set(){var d=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000),k=(d.getMonth()+1)+'-'+d.getDate();
-g.classList.toggle('gb-in',k==='1-26'||k==='8-15'||k==='10-2');g.classList.toggle('gb-ka',k==='11-1');}
+g.classList.toggle('gb-in',k==='1-26'||k==='8-15'||k==='10-2');g.classList.toggle('gb-ka',k==='11-1');g.classList.toggle('gb-fest',k==='3-21');}
 set();setInterval(set,60000);})();
 </script>
 </body>

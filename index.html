@@ -25,8 +25,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,
   background-image:radial-gradient(1100px 600px at 85% -10%,rgba(128,0,255,.22),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(107,197,248,.08),transparent 60%);background-attachment:fixed}
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
-nav{position:sticky;top:16px;z-index:60;margin:16px auto 0;max-width:1080px;padding:0 32px}
-nav .bar{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(18,18,28,.72);backdrop-filter:blur(10px)}
+nav{position:sticky;top:0;z-index:60;margin:16px auto 0;max-width:1080px;padding:0 32px}
+nav .bar{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border:1px solid var(--line);border-radius:0 0 14px 14px;background:rgba(18,18,28,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .logo{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:600 14px "Fira Code",monospace;background:var(--grad);color:#0b0b12;text-decoration:none}
 nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
 nav a.t{font:400 13px "Fira Code",monospace;color:var(--muted);text-decoration:none}
@@ -117,6 +117,8 @@ section{scroll-margin-top:90px}
   .wrap,nav{padding-left:18px;padding-right:18px}
   h1{font-size:clamp(34px,10vw,54px)}
   nav ul{display:flex;gap:14px}nav a.t{font-size:12px;white-space:nowrap}.np{display:none}
+  /* phone: the bar sits on the top edge and is solid, so no text shows above or through it */
+  nav{top:0;margin:0;padding:0;max-width:none}nav .bar{border-radius:0;border-width:0 0 1px;background:#12121c;-webkit-backdrop-filter:none;backdrop-filter:none}html{scroll-padding-top:76px}
   .sec{flex-wrap:wrap;gap:4px 12px}.sec::after{display:none}.sec .cm{flex-basis:100%;font-size:12px}
   .ed pre{font-size:11px;padding:14px}
   .je{font-size:14px;padding:14px 16px;max-width:100%;white-space:pre-wrap}
@@ -265,7 +267,7 @@ section{scroll-margin-top:90px}
 
 /* the dates note is the last line of the clock, under the quote */
 .dc .dc-f,.dc-f{display:block}.dc-f .dc-q{max-width:none}.dc-f .dc-note{display:block;max-width:none;margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);text-align:left;white-space:normal;font:400 10.5px/1.5 "Fira Code",monospace}
-.go{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34px}.go .cta{margin-top:0;height:50px}.ms{display:inline-block;line-height:0;border-radius:9px;box-shadow:0 0 0 1px rgba(255,255,255,.22);transition:box-shadow .2s}.ms:hover,.ms:focus-visible{box-shadow:0 0 0 2px var(--blue)}.ms img{height:50px;width:auto;display:block}.ms-b{align-items:center}
+.go{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34px}.go .cta{margin-top:0;height:50px}.ms{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:50px;overflow:hidden;line-height:0;border:1px solid #4a4a52;border-radius:10px;background:#1f1f1f;transition:border-color .2s}.ms:hover,.ms:focus-visible{border-color:var(--blue)}.ms img{height:48px;width:auto;display:block}.ms-b{align-items:center}
 </style>
 </head>
 <body>
@@ -286,7 +288,7 @@ section{scroll-margin-top:90px}
   <h1><span class="g">Avinash G.</span><br>Learning tax law.<br>Building tools for it.</h1>
   <p>Free tools for a CA office's everyday work on TallyPrime, GST, bank statements and loans. Supplied at nil rate; no ITC to reverse.</p>
   <div class="chips"><span class="chip">offline: true</span><span class="chip">upload: NIL</span><span class="chip">install: optional</span><span class="chip">cite: Sec / Rule / Notfn</span><span class="chip">Dr = Cr &#10003;</span></div>
-  <div class="go"><a class="cta" href="#tools">Tools.list(FY 2026-27) &darr;</a><a class="ms" href="https://apps.microsoft.com/detail/9PN0ZV1830JF"><img src="img/ms-store-badge.webp" alt="Download Desk by Avinash G from the Microsoft Store" width="192" height="50"></a></div>
+  <div class="go"><a class="cta" href="#tools">Tools.list(FY 2026-27) &darr;</a></div>
   </div>
   <div class="art" aria-hidden="true">
     <div class="sw"><div class="gb"><div class="gb-l gb-glow"></div><div class="gb-l gb-dark"></div><div class="gb-l gb-dark"></div><div class="gb-l gb-dark"></div><div class="gb-l gb-white"></div><div class="gb-l gb-border"></div><div class="dc" aria-label="India time and the next GST, TDS and income-tax due dates">

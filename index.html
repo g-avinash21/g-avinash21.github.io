@@ -265,6 +265,7 @@ section{scroll-margin-top:90px}
 
 /* the dates note is the last line of the clock, under the quote */
 .dc .dc-f,.dc-f{display:block}.dc-f .dc-q{max-width:none}.dc-f .dc-note{display:block;max-width:none;margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);text-align:left;white-space:normal;font:400 10.5px/1.5 "Fira Code",monospace}
+.go{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34px}.go .cta{margin-top:0;height:50px}.ms{display:inline-block;line-height:0;border-radius:9px;box-shadow:0 0 0 1px rgba(255,255,255,.22);transition:box-shadow .2s}.ms:hover,.ms:focus-visible{box-shadow:0 0 0 2px var(--blue)}.ms img{height:50px;width:auto;display:block}.ms-b{align-items:center}
 </style>
 </head>
 <body>
@@ -284,8 +285,8 @@ section{scroll-margin-top:90px}
   <p class="hi">Namaste(); <span class="cm">// Assessee:</span> I'm</p>
   <h1><span class="g">Avinash G.</span><br>Learning tax law.<br>Building tools for it.</h1>
   <p>Free tools for a CA office's everyday work on TallyPrime, GST, bank statements and loans. Supplied at nil rate; no ITC to reverse.</p>
-  <div class="chips"><span class="chip">offline: true</span><span class="chip">upload: NIL</span><span class="chip">install: exempt</span><span class="chip">cite: Sec / Rule / Notfn</span><span class="chip">Dr = Cr &#10003;</span></div>
-  <a class="cta" href="#tools">Tools.list(FY 2026-27) &darr;</a>
+  <div class="chips"><span class="chip">offline: true</span><span class="chip">upload: NIL</span><span class="chip">install: optional</span><span class="chip">cite: Sec / Rule / Notfn</span><span class="chip">Dr = Cr &#10003;</span></div>
+  <div class="go"><a class="cta" href="#tools">Tools.list(FY 2026-27) &darr;</a><a class="ms" href="https://apps.microsoft.com/detail/9PN0ZV1830JF"><img src="img/ms-store-badge.webp" alt="Download Desk by Avinash G from the Microsoft Store" width="192" height="50"></a></div>
   </div>
   <div class="art" aria-hidden="true">
     <div class="sw"><div class="gb"><div class="gb-l gb-glow"></div><div class="gb-l gb-dark"></div><div class="gb-l gb-dark"></div><div class="gb-l gb-dark"></div><div class="gb-l gb-white"></div><div class="gb-l gb-border"></div><div class="dc" aria-label="India time and the next GST, TDS and income-tax due dates">
@@ -310,6 +311,7 @@ section{scroll-margin-top:90px}
     <div class="facts"><div class="lh"><span>Particulars</span><span>As per books</span></div>
       <div><span>Works with</span>TallyPrime, GST portal</div>
       <div><span>Tools</span>4, all free (no TDS deducted)</div>
+      <div><span>Windows app</span>On the Microsoft Store</div>
       <div><span>Built with</span>HTML, JavaScript and green tea</div>
       <div><span>Source</span>Open on GitHub</div>
     </div>
@@ -321,6 +323,18 @@ section{scroll-margin-top:90px}
 
   <div class="tool">
     <div class="info">
+      <div class="ic app"><img src="img/logo-desk.svg" alt="" width="34" height="34"></div>
+      <h3>Desk by Avinash G</h3>
+      <div class="tag">Store.consolidate(all 4 desks) // live: Dec 2026</div>
+      <p>All four tools below in one free Windows app, now on the Microsoft Store.</p>
+      <ul><li>Works offline; client data stays on the PC</li><li>Connects to TallyPrime when it is open</li><li>Kept up to date by the Microsoft Store</li></ul>
+      <div class="btns ms-b"><a class="ms" href="https://apps.microsoft.com/detail/9PN0ZV1830JF"><img src="img/ms-store-badge.webp" alt="Download Desk by Avinash G from the Microsoft Store" width="192" height="50"></a><a class="btn" href="https://github.com/g-avinash21/office-desk/tree/main/desk">Source code</a></div>
+    </div>
+    <div class="shot"><img src="img/desk.webp" alt="Desk home screen with the four tools"></div>
+  </div>
+
+  <div class="tool">
+    <div class="info">
       <div class="ic app"><img src="img/logo-office-desk.svg" alt="" width="34" height="34"></div>
       <h3>Office Desk</h3>
       <div class="tag">Tally.post(entry, verify: before &amp;&amp; after)</div>
@@ -328,7 +342,7 @@ section{scroll-margin-top:90px}
       <ul><li>Bank, card and loan statements to Tally; bank reconciliation</li><li>GST abstract (GSTR-3B vs books), GSTR-2A / 2B to Tally, GST year-end close</li><li>Suspense clearing, TDS, supplier letters</li></ul>
       <div class="btns"><a class="btn p" href="https://g-avinash21.github.io/office-desk/">Open &rarr;</a><a class="btn" href="https://github.com/g-avinash21/office-desk">Source code</a></div>
     </div>
-    <div class="shot"><img src="img/office-desk.webp" alt="Office Desk screen"></div>
+    <div class="shot"><img src="img/office-desk.webp?v=20261230" alt="Office Desk screen"></div>
   </div>
 
   <div class="tool">

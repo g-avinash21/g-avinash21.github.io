@@ -1,6 +1,6 @@
 # Avinash G · CA Final student
 
-Learning tax law, building tools for it. Home page for my free desk tools for a CA office: Office Desk, ITC Desk, GSTR-9 Desk and Fin Desk.
+Learning tax law, building tools for it. Home page for my free desk tools for a CA office: Office Desk, ITC Desk, GSTR-9 Desk and Fin Desk. All four are also one free Windows app, [Desk by Avinash G](https://apps.microsoft.com/detail/9PN0ZV1830JF), on the Microsoft Store.
 
 Layout after [Vinod Jangid's portfolio](https://github.com/vinodjangid07/vinodjangid07.github.io) (MIT License, (c) 2024 Vinod Jangid).
 
